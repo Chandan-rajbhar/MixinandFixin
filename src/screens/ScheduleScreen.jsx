@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import ReactDOM from 'react-dom';
 import {
   Calendar as CalendarIcon,
   Clock,
@@ -77,6 +78,11 @@ export function ScheduleScreen({
   const [contactPhone, setContactPhone] = useState(userProfile?.phone || '');
   const [contactEmail, setContactEmail] = useState(userProfile?.email || '');
   const [promoApplied, setPromoApplied] = useState(true);
+  const [portalTarget, setPortalTarget] = useState(null);
+
+  useEffect(() => {
+    setPortalTarget(document.getElementById('app-shell'));
+  }, []);
 
   const selectedPkg = SERVICES.find((s) => s.id === packageId) || SERVICES[0];
   const calendarCells = useMemo(() => buildCalendarDays(viewYear, viewMonth), [viewYear, viewMonth]);
@@ -147,8 +153,28 @@ export function ScheduleScreen({
     });
   };
 
+  const stickyBar = (
+    <div className="absolute bottom-0 left-0 right-0 z-30 bg-surface border-t border-border px-4 pt-3 pb-[calc(0.85rem+var(--safe-bottom))] flex items-center justify-between gap-3 shadow-nav">
+      <div>
+        <p className="text-[11px] text-muted">Due Today</p>
+        <p className="text-lg font-extrabold text-primary tabular-nums leading-tight">
+          ${depositDue}.00{' '}
+          <span className="text-[11px] font-medium text-muted">/ ${grandTotal}</span>
+        </p>
+      </div>
+      <Button
+        type="submit"
+        form="booking-form"
+        variant="primary"
+        className="flex-1 max-w-[235px] glam-shimmer"
+      >
+        Confirm &amp; Hold Date
+      </Button>
+    </div>
+  );
+
   return (
-    <form onSubmit={handleSubmit}>
+    <form id="booking-form" onSubmit={handleSubmit}>
       <div className="px-4 py-4 space-y-4 tablet:grid tablet:grid-cols-12 tablet:gap-5 tablet:space-y-0">
         <div className="tablet:col-span-7 space-y-4">
           <div>
@@ -560,19 +586,8 @@ export function ScheduleScreen({
         </div>
       </div>
 
-      {/* Sticky Confirm Bar inside #app-shell */}
-      <div className="absolute bottom-0 left-0 right-0 z-30 bg-surface/95 backdrop-blur-md border-t border-border px-4 pt-3 pb-[calc(0.85rem+var(--safe-bottom))] flex items-center justify-between gap-3 shadow-nav">
-        <div>
-          <p className="text-[11px] text-muted">Due Today</p>
-          <p className="text-lg font-extrabold text-primary tabular-nums leading-tight">
-            ${depositDue}.00{' '}
-            <span className="text-[11px] font-medium text-muted">/ ${grandTotal}</span>
-          </p>
-        </div>
-        <Button type="submit" variant="primary" className="flex-1 max-w-[235px] glam-shimmer">
-          Confirm &amp; Hold Date
-        </Button>
-      </div>
+      {/* Fixed Confirm Bar inside #app-shell */}
+      {portalTarget ? ReactDOM.createPortal(stickyBar, portalTarget) : stickyBar}
     </form>
   );
 }
