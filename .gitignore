@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-
 # Build output
 dist/
 build/
@@ -28,6 +27,8 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+
 
 # Cache
 .cache/

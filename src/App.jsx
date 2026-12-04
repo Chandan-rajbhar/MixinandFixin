@@ -466,7 +466,7 @@ export function App() {
         key={screen}
         className={`screen-enter ${
           screen === 'splash'
-            ? 'min-h-full'
+            ? 'min-h-full flex flex-col'
             : screen === 'chat'
             ? 'h-full min-h-0 flex flex-col'
             : screen === 'booking-confirmed'
