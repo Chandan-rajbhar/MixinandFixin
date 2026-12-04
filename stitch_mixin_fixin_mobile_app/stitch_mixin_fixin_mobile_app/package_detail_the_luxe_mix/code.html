@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Luxe Mix — Mixin &amp; Fixin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2B0A24',
+        'on-primary': '#FFFFFF',
+        'hot-pink': '#E91E8C',
+        'on-hot-pink': '#111111',
+        'champagne-gold': '#D4AF37',
+        'gold-text': '#735C00',
+        'gold-tint': '#FFEFCC',
+        'soft-rose': '#F8C8DC',
+        'on-soft-rose': '#2B0A24',
+        'blush-cream': '#FFF5F8',
+        'surface': '#FFF5F8',
+        'on-surface': '#2B0A24',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#2B0A24',
+        'surface-container-low': '#FFECF0',
+        'surface-variant': '#FFECF5',
+        'on-surface-variant': '#613A56',
+        'outline': '#A88892',
+        'outline-variant': '#F8C8DC',
+        'success': '#046E00',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'brand': ['"Dancing Script"', 'sans-serif'],
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'brand-script': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface flex flex-col justify-between pb-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div>
+      <!-- Top Hero Media -->
+      <div class="relative px-page-margin pt-4">
+        <div class="relative rounded-lg overflow-hidden shadow-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJiRQX2wdNwMZ32XIExU7ThbiXY57bWn_2R26x1iff7dAsk5xx7YbPqxkd8te_WaWDEgpjXcscztuGz7g_R1HAfsVvLD7PKzGMgR2rPCnyn5DoFI90Y8L4N5PxX3pwNjnUrf_-cNQXzplKk_5YPR92jRR8reFVmwbWP20Reaa3yUMaxSCoLIew0DS1J2kP8z53mHGY9izx-GcHX311hrn2_6FTgTet3kAihwlVJZTx7JL6NQ" alt="The Luxe Mix luxury mobile cocktail bar station" class="w-full h-72 object-cover">
+
+          <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+            <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to home" class="w-10 h-10 rounded-full bg-surface-container text-on-surface-container shadow-md inline-flex items-center justify-center hover:bg-surface-variant transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            </a>
+
+            <button id="fav-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save package to favorites" aria-pressed="false" class="w-10 h-10 rounded-full bg-surface-container text-hot-pink shadow-md inline-flex items-center justify-center hover:bg-surface-variant transition-colors duration-state-change ease-state-change">
+              <span id="fav-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Package Details -->
+      <main class="px-page-margin pt-5 flex flex-col gap-4">
+        <div>
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-tint text-gold-text font-label text-label-sm mb-2">
+            <span class="material-symbols-outlined text-champagne-gold text-body-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+            <span data-design-text-token="label-sm">Best for Birthdays &amp; Brunches</span>
+          </span>
+
+          <div class="flex items-baseline justify-between gap-3">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">The Luxe Mix</h1>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums shrink-0">$475.00</span>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          4 hours of service, custom menu (up to 3 drinks), mixers, garnish and styling included, branded drink station and disposable ware.
+        </p>
+
+        <!-- Checklist of inclusions -->
+        <section aria-label="Package inclusions" class="bg-surface-container rounded-lg p-4 shadow-sm border border-outline-variant/40 flex flex-col gap-2.5">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">What&#39;s Included</h2>
+          <ul class="flex flex-col gap-2">
+            <li class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-hot-pink text-title-lg shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container">4 hours of licensed bartending service</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-hot-pink text-title-lg shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container">Custom drink menu (up to 3 signature drinks)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-hot-pink text-title-lg shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container">Mixers, fresh garnish &amp; full bar styling</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-hot-pink text-title-lg shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container">Branded drink station &amp; disposable ware</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Info Row -->
+        <section aria-label="Booking terms" class="grid grid-cols-2 gap-3">
+          <div class="bg-surface-container-low rounded-md p-3 border border-outline-variant/40 flex items-start gap-2">
+            <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">liquor</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Dry hire: client provides alcohol</span>
+          </div>
+          <div class="bg-surface-container-low rounded-md p-3 border border-outline-variant/40 flex items-start gap-2">
+            <span class="material-symbols-outlined text-champagne-gold text-title-lg shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">$100 deposit to secure date</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Action Buttons -->
+    <footer class="px-page-margin pt-6 flex flex-col gap-3">
+      <button id="add-event-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-soft-rose text-on-soft-rose hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+        <span id="add-event-label" data-design-text-token="label-lg" class="font-label text-label-lg">Add to Event</span>
+      </button>
+
+      <a href="../booking/BookingForm.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-primary text-on-primary shadow-md hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Book Now</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const favBtn = document.getElementById('fav-btn');
+      const favIcon = document.getElementById('fav-icon');
+      if (favBtn && favIcon) {
+        favBtn.addEventListener('click', () => {
+          const pressed = favBtn.getAttribute('aria-pressed') === 'true';
+          favBtn.setAttribute('aria-pressed', String(!pressed));
+          favIcon.style.fontVariationSettings = !pressed ? "'FILL' 1" : "'FILL' 0";
+        });
+      }
+
+      const addBtn = document.getElementById('add-event-btn');
+      const addLabel = document.getElementById('add-event-label');
+      if (addBtn && addLabel) {
+        addBtn.addEventListener('click', () => {
+          addLabel.textContent = 'Added to Your Event';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

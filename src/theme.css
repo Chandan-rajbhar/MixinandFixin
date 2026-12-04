@@ -1,0 +1,341 @@
+/* ==========================================================================
+   Mixin & Fixin — Design Tokens & Responsive App Shell Styles
+   All colors live here as CSS variables mapped in tailwind.config.js.
+   ========================================================================== */
+
+:root,
+:root[data-theme='glam'] {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --color-bg: #E6E5E8;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #FFECF2;
+  --color-surface-tint: #FFE3EE;
+  --color-hero: #2B0A24;
+  --color-hero-text: #FFFFFF;
+  --color-primary: #2B0A24;
+  --color-on-primary: #FFFFFF;
+  --color-primary-tint: #FBE4F0;
+  --color-accent: #E91E8C;
+  --color-on-accent: #FFFFFF;
+  --color-ink: #2B0A24;
+  --color-muted: #613A56;
+  --color-border: #F3C4D7;
+  --color-gold-text: #7A5C00;
+  --color-gold-tint: #FFF3D1;
+  --color-success: #0F6B36;
+  --color-warning: #9A5B00;
+  --color-danger: #B91C1C;
+  --color-shadow: rgba(43, 10, 36, 0.10);
+  --color-shadow-strong: rgba(43, 10, 36, 0.18);
+}
+
+:root[data-theme='coral'] {
+  --color-bg: #E8E6E3;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #FFE9D6;
+  --color-surface-tint: #FFE1DA;
+  --color-hero: #EF5A78;
+  --color-hero-text: #FFFFFF;
+  --color-primary: #C42B4D;
+  --color-on-primary: #FFFFFF;
+  --color-primary-tint: #FDE2E7;
+  --color-accent: #F2C14E;
+  --color-on-accent: #2A1604;
+  --color-ink: #2B171B;
+  --color-muted: #6B4B52;
+  --color-border: #F2D3C4;
+  --color-gold-text: #745200;
+  --color-gold-tint: #FEF3C7;
+  --color-success: #0F6B36;
+  --color-warning: #9A5B00;
+  --color-danger: #B91C1C;
+  --color-shadow: rgba(145, 45, 65, 0.10);
+  --color-shadow-strong: rgba(145, 45, 65, 0.18);
+}
+
+:root[data-theme='lime'] {
+  --color-bg: #E2E4E9;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #E6E9F2;
+  --color-surface-tint: #EBF5CE;
+  --color-hero: #1E2420;
+  --color-hero-text: #FFFFFF;
+  --color-primary: #1E2420;
+  --color-on-primary: #FFFFFF;
+  --color-primary-tint: #E3EEBE;
+  --color-accent: #C6F135;
+  --color-on-accent: #141A15;
+  --color-ink: #171C18;
+  --color-muted: #505853;
+  --color-border: #D4DAE5;
+  --color-gold-text: #3E5200;
+  --color-gold-tint: #ECF7C5;
+  --color-success: #0F6B36;
+  --color-warning: #9A5B00;
+  --color-danger: #B91C1C;
+  --color-shadow: rgba(30, 36, 32, 0.10);
+  --color-shadow-strong: rgba(30, 36, 32, 0.18);
+}
+
+:root[data-theme='mint'] {
+  --color-bg: #E1E7E6;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #DCF0EC;
+  --color-surface-tint: #D5F5EE;
+  --color-hero: #0F4C4A;
+  --color-hero-text: #FFFFFF;
+  --color-primary: #0F4C4A;
+  --color-on-primary: #FFFFFF;
+  --color-primary-tint: #D3F2EC;
+  --color-accent: #5EEAD4;
+  --color-on-accent: #072C2A;
+  --color-ink: #0E2928;
+  --color-muted: #426361;
+  --color-border: #BFE2DC;
+  --color-gold-text: #0C5650;
+  --color-gold-tint: #D9F7F1;
+  --color-success: #0F6B36;
+  --color-warning: #9A5B00;
+  --color-danger: #B91C1C;
+  --color-shadow: rgba(15, 76, 74, 0.10);
+  --color-shadow-strong: rgba(15, 76, 74, 0.18);
+}
+
+:root[data-theme='lavender'] {
+  --color-bg: #E5E4EC;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #EAE3FF;
+  --color-surface-tint: #FBE4F2;
+  --color-hero: #35256B;
+  --color-hero-text: #FFFFFF;
+  --color-primary: #35256B;
+  --color-on-primary: #FFFFFF;
+  --color-primary-tint: #E5DEFF;
+  --color-accent: #F9A8D4;
+  --color-on-accent: #2D0F29;
+  --color-ink: #201644;
+  --color-muted: #584B80;
+  --color-border: #D9CEFA;
+  --color-gold-text: #5B2168;
+  --color-gold-tint: #FCE7F3;
+  --color-success: #0F6B36;
+  --color-warning: #9A5B00;
+  --color-danger: #B91C1C;
+  --color-shadow: rgba(53, 37, 107, 0.11);
+  --color-shadow-strong: rgba(53, 37, 107, 0.20);
+}
+
+/* ==========================================================================
+   Shell Geometry — Phone & Tablet Full-Bleed Fixed Shell (no vh/dvh units)
+   ========================================================================== */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: 'Roboto', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app-shell {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: var(--app-h, 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.desktop-stage {
+  width: 100%;
+  height: 100%;
+  display: contents;
+}
+
+.phone-bezel {
+  display: contents;
+}
+
+.phone-notch,
+.phone-home-indicator {
+  display: none;
+}
+
+/* ==========================================================================
+   Desktop Phone Frame (ONLY at min-width: 1025px with hover + fine pointer)
+   ========================================================================== */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  #root {
+    background: radial-gradient(circle at 50% 15%, #2a1829 0%, #120c14 60%, #09060a 100%);
+  }
+
+  .desktop-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .phone-bezel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 414px;
+    height: 896px;
+    padding: 28px 12px 24px;
+    border-radius: 54px;
+    background: linear-gradient(145deg, #322d37 0%, #17141b 55%, #0c0a0e 100%);
+    box-shadow:
+      0 35px 80px rgba(0, 0, 0, 0.65),
+      0 0 0 1.5px rgba(255, 255, 255, 0.16),
+      inset 0 0 3px 1px rgba(255, 255, 255, 0.09);
+    transform: scale(var(--frame-scale, 0.88));
+    transform-origin: center center;
+  }
+
+  /* Side hardware buttons on phone bezel */
+  .phone-bezel::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 155px;
+    width: 3px;
+    height: 44px;
+    border-radius: 3px 0 0 3px;
+    background: #3a3440;
+    box-shadow: 0 58px 0 #3a3440, 0 -46px 0 -1px #3a3440;
+  }
+
+  .phone-bezel::after {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: 205px;
+    width: 3px;
+    height: 76px;
+    border-radius: 0 3px 3px 0;
+    background: #3a3440;
+  }
+
+  /* #app-shell inside the frame matches Inspect 390x844 identically */
+  #app-shell {
+    position: relative;
+    inset: auto;
+    width: 390px;
+    height: 844px;
+    border-radius: 34px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  }
+
+  .phone-notch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 8px;
+    pointer-events: none;
+  }
+
+  .phone-notch::before {
+    content: '';
+    width: 44px;
+    height: 4px;
+    border-radius: 9999px;
+    background: #2f2a35;
+  }
+
+  .phone-notch::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #4b5d8c 0%, #10131e 70%);
+  }
+
+  .phone-home-indicator {
+    display: block;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 116px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+   Motion, Sparkle Shimmer & Reduced Motion
+   ========================================================================== */
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.screen-enter {
+  animation: screenEnter 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes glamShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.glam-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 48%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: glamShimmer 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .glam-shimmer {
+    animation: none !important;
+    background-image: none !important;
+  }
+}

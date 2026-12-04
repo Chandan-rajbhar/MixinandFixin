@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Form — Mixin &amp; Fixin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2B0A24',
+        'on-primary': '#FFFFFF',
+        'hot-pink': '#E91E8C',
+        'on-hot-pink': '#111111',
+        'champagne-gold': '#D4AF37',
+        'gold-text': '#735C00',
+        'gold-tint': '#FFEFCC',
+        'soft-rose': '#F8C8DC',
+        'on-soft-rose': '#2B0A24',
+        'blush-cream': '#FFF5F8',
+        'surface': '#FFF5F8',
+        'on-surface': '#2B0A24',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#2B0A24',
+        'surface-container-low': '#FFECF0',
+        'surface-variant': '#FFECF5',
+        'on-surface-variant': '#613A56',
+        'outline': '#A88892',
+        'outline-variant': '#F8C8DC',
+        'success': '#046E00',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'brand': ['"Dancing Script"', 'sans-serif'],
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'brand-script': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface flex flex-col justify-between pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div>
+      <header class="px-page-margin pt-5 pb-4 flex items-center gap-3">
+        <a href="../package-detail/PackageDetail.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container text-on-surface-container shadow-sm border border-outline-variant/40 inline-flex items-center justify-center hover:bg-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Book Your Event</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Central Florida mobile bartending</p>
+        </div>
+      </header>
+
+      <main class="px-page-margin">
+        <form id="booking-form" class="bg-surface-container rounded-lg p-5 shadow-sm border border-outline-variant/40 flex flex-col gap-4" onsubmit="return false;">
+          <div class="flex flex-col gap-1.5">
+            <label for="event-date" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">Event Date</label>
+            <input id="event-date" type="date" value="2026-12-19" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-hot-pink focus:ring-hot-pink">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="event-location" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">Event Location</label>
+            <input id="event-location" type="text" placeholder="e.g., Sanford / Orlando, FL" value="Sanford, FL" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-hot-pink focus:ring-hot-pink">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="guest-count" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">Guest Count</label>
+            <input id="guest-count" type="number" min="10" max="500" value="45" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-hot-pink focus:ring-hot-pink">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="package-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">Package Selection</label>
+            <select id="package-select" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-hot-pink focus:ring-hot-pink">
+              <option value="glam-pour">The Glam Pour — $350</option>
+              <option value="luxe-mix" selected>The Luxe Mix — $475</option>
+              <option value="vip-vibes">The VIP Vibes — $1,300</option>
+              <option value="kids-mocktail">Kids Glam Mocktail Party — $300</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="event-notes" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">Notes &amp; Drink Ideas</label>
+            <textarea id="event-notes" rows="3" placeholder="Theme colors, signature cocktail requests, or venue details..." class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-hot-pink focus:ring-hot-pink"></textarea>
+          </div>
+
+          <div class="rounded-md bg-surface-container-low p-3 flex items-center justify-between border border-outline-variant/40">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Due today to lock your date</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$100.00</span>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <footer class="px-page-margin pt-6">
+      <button id="pay-deposit-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-primary text-on-primary shadow-md hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-champagne-gold text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+        <span id="pay-deposit-label" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Pay $100 Deposit</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('pay-deposit-btn');
+      const label = document.getElementById('pay-deposit-label');
+      if (btn && label) {
+        btn.addEventListener('click', () => {
+          label.textContent = 'Deposit Confirmed — Date Held!';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

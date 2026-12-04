@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Mixin &amp; Fixin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2B0A24',
+        'on-primary': '#FFFFFF',
+        'hot-pink': '#E91E8C',
+        'on-hot-pink': '#111111',
+        'champagne-gold': '#D4AF37',
+        'gold-text': '#735C00',
+        'gold-tint': '#FFEFCC',
+        'soft-rose': '#F8C8DC',
+        'on-soft-rose': '#2B0A24',
+        'blush-cream': '#FFF5F8',
+        'surface': '#FFF5F8',
+        'on-surface': '#2B0A24',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#2B0A24',
+        'surface-container-low': '#FFECF0',
+        'surface-variant': '#FFECF5',
+        'on-surface-variant': '#613A56',
+        'outline': '#A88892',
+        'outline-variant': '#F8C8DC',
+        'success': '#046E00',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'brand': ['"Dancing Script"', 'sans-serif'],
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'brand-script': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-5 pb-3 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="brand-script" class="font-brand text-brand-script text-gold-text">Mixin &amp; Fixin</span>
+        <a href="../faq/Faq.html" aria-label="FAQ and info" class="w-9 h-9 rounded-full bg-surface-container border border-outline-variant/50 flex items-center justify-center text-on-surface-container shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">help_outline</span>
+        </a>
+      </div>
+
+      <!-- COMPONENT: searchbar-standard -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full bg-surface-container rounded-full border border-outline-variant/60 px-4 py-2.5 shadow-sm focus-within:ring-2 focus-within:ring-hot-pink" onsubmit="return false;">
+        <span class="material-symbols-outlined text-on-surface-variant text-title-lg mr-2 shrink-0" aria-hidden="true">search</span>
+        <input id="package-search" type="search" aria-label="Search packages" placeholder="Search packages..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface-container placeholder:text-on-surface-variant focus:ring-0 focus:outline-none">
+      </form>
+    </header>
+
+    <main class="flex flex-col gap-section px-page-margin">
+
+      <!-- Hero Banner Card -->
+      <section aria-label="Featured promotion">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low text-on-surface rounded-lg p-4 shadow-sm border border-outline-variant/50 grid grid-cols-12 gap-3 items-center">
+          <div class="col-span-7 flex flex-col gap-2">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">Glam Meets Hustle</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Setup &amp; breakdown always included</p>
+            <div class="pt-1">
+              <a href="../booking/BookingForm.html" data-component-id="button-hot-pink" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-hot-pink text-on-hot-pink shadow-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Book Now</span>
+              </a>
+            </div>
+          </div>
+          <div class="col-span-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBhmMCdx83AlvinITfGHzllc_xRNKzssRg8B0F5ucYZUvqpYS3qWp1j7E1-pH85zoFfRH7ryjR1W8UtbxkF0ZyLhcFmwTwRWBrEjGE-MdqbYK1QrMyowVS-QJXQwrCG1Cp7tGKc5NR0UztVqZCp5L1BEmLMhSsTVgtXWMoza3tYdUpmmFUhYBzeicGBTyevmGJPEMvLYNEtCBC4pEblQz0zUUKGc9Oa_PW4lyQLNp2548LzzkB" alt="Signature pink cocktail with cotton candy and gold garnish" class="w-full h-32 object-cover rounded-md shadow-sm">
+          </div>
+        </article>
+      </section>
+
+      <!-- Category Chips -->
+      <section aria-label="Package categories" class="flex flex-col gap-4">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 -mx-page-margin px-page-margin" role="tablist" aria-label="Filter packages by category">
+          <button data-component-id="chip-action-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" data-filter="all" class="filter-chip px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">All</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="glam-pour" class="filter-chip px-4 py-2 rounded-full bg-surface-container text-on-surface-container border border-outline-variant font-label text-label-md whitespace-nowrap hover:bg-surface-variant transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Glam Pour</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="luxe-mix" class="filter-chip px-4 py-2 rounded-full bg-surface-container text-on-surface-container border border-outline-variant font-label text-label-md whitespace-nowrap hover:bg-surface-variant transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Luxe Mix</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="vip-vibes" class="filter-chip px-4 py-2 rounded-full bg-surface-container text-on-surface-container border border-outline-variant font-label text-label-md whitespace-nowrap hover:bg-surface-variant transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">VIP Vibes</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-filter="kids-mocktail" class="filter-chip px-4 py-2 rounded-full bg-surface-container text-on-surface-container border border-outline-variant font-label text-label-md whitespace-nowrap hover:bg-surface-variant transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Kids Mocktail</span>
+          </button>
+        </div>
+
+        <!-- Horizontal Package Cards -->
+        <div class="flex items-stretch gap-3 overflow-x-auto pb-2 -mx-page-margin px-page-margin" id="package-carousel">
+          <a href="../package-detail/PackageDetail.html" data-category="glam-pour" data-name="the glam pour" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="package-card shrink-0 w-44 bg-surface-container text-on-surface-container rounded-lg p-3 shadow-sm border border-outline-variant/40 flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change ease-state-change">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx8CHwQm3xjEsKAzRyiSDLqjgitmxCEQc5IMiGgHxh8QHMhgrQf-emz4frbJEOPLjeVUO3VqUCPkbAAa8vaVDhrmqsYvJoUe9bhq8OHbePXveXAl3ksaFehfwih18EAUu5NjEbZ763x5zTJx_9F3rHg8f55eQaNvMjY5CUnrvNczHHWIPINFmsMWO5arwlKUpLEDDhZ1kDirB4m_kWXAXO0xHkfnFok5gyEerTfWkgbalL3Duh" alt="The Glam Pour cocktail setup" class="w-full h-32 object-cover rounded-md mb-3">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container leading-snug">The Glam Pour</h2>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums mt-2">$350</p>
+          </a>
+
+          <a href="../package-detail/PackageDetail.html" data-category="luxe-mix" data-name="the luxe mix" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="package-card shrink-0 w-44 bg-surface-container text-on-surface-container rounded-lg p-3 shadow-sm border border-outline-variant/40 flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change ease-state-change">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJiRQX2wdNwMZ32XIExU7ThbiXY57bWn_2R26x1iff7dAsk5xx7YbPqxkd8te_WaWDEgpjXcscztuGz7g_R1HAfsVvLD7PKzGMgR2rPCnyn5DoFI90Y8L4N5PxX3pwNjnUrf_-cNQXzplKk_5YPR92jRR8reFVmwbWP20Reaa3yUMaxSCoLIew0DS1J2kP8z53mHGY9izx-GcHX311hrn2_6FTgTet3kAihwlVJZTx7JL6NQ" alt="The Luxe Mix mobile bar station" class="w-full h-32 object-cover rounded-md mb-3">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container leading-snug">The Luxe Mix</h2>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums mt-2">$475</p>
+          </a>
+
+          <a href="../package-detail/PackageDetail.html" data-category="vip-vibes" data-name="the vip vibes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="package-card shrink-0 w-44 bg-surface-container text-on-surface-container rounded-lg p-3 shadow-sm border border-outline-variant/40 flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change ease-state-change">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDT_T3xySgnfcp9KtGZBjCeS1t85oHSnM_BHT7-3TkHB3NIU-rXSBJgnARrv1xtmupfi-OXm0lEFyzQh6vvgJLQVAJhhGFB7vh9X_XAQnW7TijAO27Xc65OWjh4g1rQ4gCqEoaHM13U4bzI8HrqBDVJxECfix3uNJPrwVlJMHwP1eqS2KIF8PIkxNx7QaDhYa8O8ISa9W7-28XwkI3cZVTWzWB3XrcQuPlp_zOxdxDTUiZrTha2" alt="The VIP Vibes champagne tower" class="w-full h-32 object-cover rounded-md mb-3">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container leading-snug">The VIP Vibes</h2>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums mt-2">$1,300</p>
+          </a>
+
+          <a href="../package-detail/PackageDetail.html" data-category="kids-mocktail" data-name="kids glam mocktail party" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="package-card shrink-0 w-44 bg-surface-container text-on-surface-container rounded-lg p-3 shadow-sm border border-outline-variant/40 flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change ease-state-change">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsoyyP6-Tk5aNCqgJ2O2FW-HNFnrpiPnS0wIj7j8pElJRYIor1-wrqvn_MSwlkBIrlIZy77VSkfl0wqTCHBledLpupku2g2cU7kxGqMQ3IZzL1EAJXwJn7qYloMyaDrPfzN4mgVauRGhhj8GLUMdnHQdQbRU820C9c_5A-feePGnqt_boFD4GqvDWBkhiTv12Iqvog2XUWyooDTzlHqvnVQOKdBZEOEA4rIDyoimR2VLAR8YWDSuUielM" alt="Kids Glam Mocktail Party setup" class="w-full h-32 object-cover rounded-md mb-3">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container leading-snug">Kids Glam Mocktail Party</h2>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums mt-2">$300</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Why Mixin & Fixin? -->
+      <section aria-labelledby="why-heading" class="flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <h2 id="why-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Why Mixin &amp; Fixin?</h2>
+          <span class="material-symbols-outlined text-champagne-gold text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-surface-container rounded-lg p-3.5 shadow-sm border border-outline-variant/40 flex flex-col gap-2">
+            <div class="w-9 h-9 rounded-full bg-surface-variant flex items-center justify-center text-hot-pink">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_car</span>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-container leading-snug">Fully mobile</h3>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-surface-container rounded-lg p-3.5 shadow-sm border border-outline-variant/40 flex flex-col gap-2">
+            <div class="w-9 h-9 rounded-full bg-surface-variant flex items-center justify-center text-hot-pink">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-container leading-snug">Licensed &amp; insured</h3>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-surface-container rounded-lg p-3.5 shadow-sm border border-outline-variant/40 flex flex-col gap-2">
+            <div class="w-9 h-9 rounded-full bg-surface-variant flex items-center justify-center text-hot-pink">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_bar</span>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-container leading-snug">Custom drink menus &amp; classes</h3>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container text-on-surface-container rounded-lg p-3.5 shadow-sm border border-outline-variant/40 flex flex-col gap-2">
+            <div class="w-9 h-9 rounded-full bg-surface-variant flex items-center justify-center text-hot-pink">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            </div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-container leading-snug">Setup &amp; breakdown included</h3>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant/60 px-2 py-2 z-20 shadow-lg">
+      <div class="grid grid-cols-5 items-center">
+        <a href="../home/Home.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+          <span class="material-symbols-outlined text-headline-md text-hot-pink" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="../package-detail/PackageDetail.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_bar</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Services</span>
+        </a>
+        <a href="../gallery/Gallery.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Gallery</span>
+        </a>
+        <a href="../booking/BookingForm.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Bookings</span>
+        </a>
+        <a href="../contact/Contact.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.package-card');
+      const searchInput = document.getElementById('package-search');
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const name = card.getAttribute('data-name') || '';
+          const matchCat = activeFilter === 'all' || cat === activeFilter;
+          const matchSearch = !query || name.includes(query);
+          card.style.display = matchCat && matchSearch ? 'flex' : 'none';
+        });
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter');
+          chips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', String(isSelected));
+            if (isSelected) {
+              c.className = 'filter-chip px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change';
+            } else {
+              c.className = 'filter-chip px-4 py-2 rounded-full bg-surface-container text-on-surface-container border border-outline-variant font-label text-label-md whitespace-nowrap hover:bg-surface-variant transition-colors duration-state-change ease-state-change';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>

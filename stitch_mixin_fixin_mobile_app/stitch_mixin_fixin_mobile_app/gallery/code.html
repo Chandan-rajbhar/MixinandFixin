@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Mixin &amp; Fixin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2B0A24',
+        'on-primary': '#FFFFFF',
+        'hot-pink': '#E91E8C',
+        'on-hot-pink': '#111111',
+        'champagne-gold': '#D4AF37',
+        'gold-text': '#735C00',
+        'gold-tint': '#FFEFCC',
+        'soft-rose': '#F8C8DC',
+        'on-soft-rose': '#2B0A24',
+        'blush-cream': '#FFF5F8',
+        'surface': '#FFF5F8',
+        'on-surface': '#2B0A24',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#2B0A24',
+        'surface-container-low': '#FFECF0',
+        'surface-variant': '#FFECF5',
+        'on-surface-variant': '#613A56',
+        'outline': '#A88892',
+        'outline-variant': '#F8C8DC',
+        'success': '#046E00',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'brand': ['"Dancing Script"', 'sans-serif'],
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'brand-script': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-5 pb-4 flex items-center justify-between">
+      <div>
+        <span data-design-text-token="brand-script" class="font-brand text-brand-script text-gold-text block">Mixin &amp; Fixin</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Event Gallery</h1>
+      </div>
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gold-tint text-gold-text">
+        <span class="material-symbols-outlined text-champagne-gold text-label-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">@mixin_fixin</span>
+      </span>
+    </header>
+
+    <main class="px-page-margin">
+      <!-- Masonry Grid -->
+      <div class="columns-2 gap-3 space-y-3">
+        <figure class="break-inside-avoid bg-surface-container rounded-lg p-2 shadow-sm border border-outline-variant/40">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB69x8-kdanP8aOuWD4K2rA0rmO7K-82_4H1GI3fwWJgSm0acXWxcHMaGXMFblRw46qGhx4I3MLYQ6Ir-5MXxh21GotZuUgd5m3w9cd3TGMBaOCH80TrqlTs4FNCzFduaR_zPJlKMHLveRXIivKBMIdEwITpTTfusWKlfHMrUDNjZuVFp2EHjV8aUG6K0gTtQ5lWULqF5IoL-snXhhKIrHLJP3YENDCk7UwNcY3N_8vUmMOfCdPT3xeoo3h2Q" alt="Custom cocktail garnish bar with dried citrus and edible flowers" class="w-full h-52 object-cover rounded-md mb-2">
+          <figcaption data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-container px-1 pb-1">Signature Garnish Bar</figcaption>
+        </figure>
+
+        <figure class="break-inside-avoid bg-surface-container rounded-lg p-2 shadow-sm border border-outline-variant/40">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx8CHwQm3xjEsKAzRyiSDLqjgitmxCEQc5IMiGgHxh8QHMhgrQf-emz4frbJEOPLjeVUO3VqUCPkbAAa8vaVDhrmqsYvJoUe9bhq8OHbePXveXAl3ksaFehfwih18EAUu5NjEbZ763x5zTJx_9F3rHg8f55eQaNvMjY5CUnrvNczHHWIPINFmsMWO5arwlKUpLEDDhZ1kDirB4m_kWXAXO0xHkfnFok5gyEerTfWkgbalL3Duh" alt="Pink hibiscus cocktail in gold-rimmed glass" class="w-full h-36 object-cover rounded-md mb-2">
+          <figcaption data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-container px-1 pb-1">Glam Pour Brunch</figcaption>
+        </figure>
+
+        <figure class="break-inside-avoid bg-surface-container rounded-lg p-2 shadow-sm border border-outline-variant/40">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDT_T3xySgnfcp9KtGZBjCeS1t85oHSnM_BHT7-3TkHB3NIU-rXSBJgnARrv1xtmupfi-OXm0lEFyzQh6vvgJLQVAJhhGFB7vh9X_XAQnW7TijAO27Xc65OWjh4g1rQ4gCqEoaHM13U4bzI8HrqBDVJxECfix3uNJPrwVlJMHwP1eqS2KIF8PIkxNx7QaDhYa8O8ISa9W7-28XwkI3cZVTWzWB3XrcQuPlp_zOxdxDTUiZrTha2" alt="Champagne tower at VIP wedding reception" class="w-full h-44 object-cover rounded-md mb-2">
+          <figcaption data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-container px-1 pb-1">VIP Champagne Tower</figcaption>
+        </figure>
+
+        <figure class="break-inside-avoid bg-surface-container rounded-lg p-2 shadow-sm border border-outline-variant/40">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrASNSiunyn2kZMTS9zQJH2Ogjv951244GLXWr8AIol_Pq3u7RPRWtju_Ew0HQieiusCf-DqPOoM7JTRfw-fYMTpbDT3CTEVFgEpdIkpioGl5WmifkKrI7RinRCW7boeTCcIhrzJ-R9JamXMd6zdbD0ps5niHD9NImzj1l7OuOEkFGT0zVaNP4MNGtgKtt5UyOjBGsp3j1Avk0WbubTQl34cFMBmMXvVeoi1AnqDsFXl5-DrxFas989koA" alt="Champagne flutes with pink cotton candy toppers" class="w-full h-52 object-cover rounded-md mb-2">
+          <figcaption data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-container px-1 pb-1">Cotton Candy Toast</figcaption>
+        </figure>
+
+        <figure class="break-inside-avoid bg-surface-container rounded-lg p-2 shadow-sm border border-outline-variant/40">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJiRQX2wdNwMZ32XIExU7ThbiXY57bWn_2R26x1iff7dAsk5xx7YbPqxkd8te_WaWDEgpjXcscztuGz7g_R1HAfsVvLD7PKzGMgR2rPCnyn5DoFI90Y8L4N5PxX3pwNjnUrf_-cNQXzplKk_5YPR92jRR8reFVmwbWP20Reaa3yUMaxSCoLIew0DS1J2kP8z53mHGY9izx-GcHX311hrn2_6FTgTet3kAihwlVJZTx7JL6NQ" alt="Styled white mobile cocktail station" class="w-full h-36 object-cover rounded-md mb-2">
+          <figcaption data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-container px-1 pb-1">Luxe Mix Station</figcaption>
+        </figure>
+
+        <figure class="break-inside-avoid bg-surface-container rounded-lg p-2 shadow-sm border border-outline-variant/40">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsoyyP6-Tk5aNCqgJ2O2FW-HNFnrpiPnS0wIj7j8pElJRYIor1-wrqvn_MSwlkBIrlIZy77VSkfl0wqTCHBledLpupku2g2cU7kxGqMQ3IZzL1EAJXwJn7qYloMyaDrPfzN4mgVauRGhhj8GLUMdnHQdQbRU820C9c_5A-feePGnqt_boFD4GqvDWBkhiTv12Iqvog2XUWyooDTzlHqvnVQOKdBZEOEA4rIDyoimR2VLAR8YWDSuUielM" alt="Kids glam mocktail party with sparkling drinks" class="w-full h-40 object-cover rounded-md mb-2">
+          <figcaption data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-container px-1 pb-1">Kids Mocktail Party</figcaption>
+        </figure>
+      </div>
+    </main>
+
+    <!-- Bottom Tab Bar (identical shell) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant/60 px-2 py-2 z-20 shadow-lg">
+      <div class="grid grid-cols-5 items-center">
+        <a href="../home/Home.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="../package-detail/PackageDetail.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_bar</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Services</span>
+        </a>
+        <a href="../gallery/Gallery.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+          <span class="material-symbols-outlined text-headline-md text-hot-pink" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">photo_library</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Gallery</span>
+        </a>
+        <a href="../booking/BookingForm.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Bookings</span>
+        </a>
+        <a href="../contact/Contact.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
